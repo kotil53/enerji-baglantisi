@@ -117,6 +117,9 @@ Rahat/Zor 1.4.0'da kalktı, tek zorluk var; kayıt anahtarları `.normal.` kalı
   "Canlar bitti" katmanı (`#lifeOverlay`): reklam → +1 can, tahta korunur, süre yenilenir; "Tekrar dene"
   ücretsiz ama **can vermez** (can 0'da kalır, sonraki her süre aşımında katman yine çıkar — oyuncu
   kilitlenmez). Katman açıkken can zamanla dolarsa oyun kaldığı yerden sürer (`resumeAfterLifeGain`).
+- **Çizim** — tahta iki geçişte çizilir (`drawCell(c, now, top)`: önce kareler, sonra kablolar; ışıma komşu karenin altında
+  kalmasın). Kare ve ışık lekesi `sprite()` önbelleğinden gelir (tema/hücre değişince yenilenir). `shadowBlur` kullanma, ışıma
+  toplamalı karışımla yapılır. Kaynak ve ampul parça dönse de dik durur.
 - **İpucu** — en çok 2 yanlış yol kablosunu düzeltir. Günde `HINT_FREE_DAILY = 3` hak tamamen
   **ücretsiz** (`freeHintsLeft` / `useFreeHint`; `Store`: `hints.date` / `hints.left`, `todayKey()`
   ile gece yarısı sıfırlanır — tüm modlarda **ortak**, seviye/deneme değişince sıfırlanmaz). Bu hak
@@ -214,7 +217,7 @@ derlemesini kırar). Android SDK düzeyleri de burada sabitlenir (`variables.gra
 indirir (yazmaz), `push` yazar (incelemeye göndermez). `ios.yml` ile aynı iki App Store
 API sırrı; binary yüklemez.
 
-Sürümleme: `versionName` = tag'den (`v1.2.3` → `1.2.3`) ya da `0.0.0-ci.<run>`;
+Sürümleme: `versionName` = tag'den (`v1.2.3` → `1.2.3`) ya da `capacitor-app/package.json` sürümünden;
 `versionCode` / `CURRENT_PROJECT_VERSION` = GitHub `run_number`.
 
 ```bash

@@ -13,6 +13,10 @@ on:
         type: boolean
         default: false
 
+# GITHUB_TOKEN yalnız okuma; yazma gereken iş kendi permissions'ını açar
+permissions:
+  contents: read
+
 concurrency:
   group: android-${{ github.ref }}
   cancel-in-progress: true
@@ -57,7 +61,7 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
           else
-            echo "version=0.0.0-ci.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+            echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"   # sürüm adı package.json, sürüm kodu run_number
           fi
 
       - name: Native projeyi üret (sync + cap add android + native:config)
@@ -132,7 +136,7 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
           else
-            echo "version=0.0.0-ci.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+            echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"   # sürüm adı package.json, sürüm kodu run_number
           fi
 
       - name: Native projeyi üret

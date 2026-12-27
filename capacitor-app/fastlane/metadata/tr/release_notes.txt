@@ -1,6 +1,7 @@
 Yenilikler:
-• Dünya sıralaması: takma adını seç, toplam yıldızınla dünyadaki yerini gör. Sıran her seviye sonunda görünür.
-• Yeni ses efektleri ve daha renkli müzik.
-• Yeni açılış ve akıcı animasyonlar.
-• Can 5'e çıktı, her 15 dakikada bir doluyor.
-• İlk 10 seviye ve Günlük bulmaca artık süresiz; süreler daha adil.
+• Baştan çizilen görseller: parlayan kablolar, metal soketler, cam ampuller ve derinlikli kareler.
+• Seviye bitince kıvılcım efekti ve yeni ana ekran.
+• Ücretsiz ipucu hakkın varken düğmede artık reklam simgesi görünmüyor.
+• Reklam sırasında süre artık akmıyor.
+• Günlük bulmaca gece yarısı geçilince doğru günden devam ediyor.
+• Küçük ekranlarda yerleşim düzeltmeleri ve daha akıcı oyun.

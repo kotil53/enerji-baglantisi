@@ -74,6 +74,7 @@
     --e-danger: #ff6b6b;
   }
 
+  :root { --e-pcb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%23fff' stroke-opacity='.05' stroke-width='2'%3E%3Cpath d='M0 40h52l24 24v52l20 20h64M120 0v36l20 20h100M240 176h-44l-20 20v44M0 200h36l20-20h44l16 16v44M176 56v44l20 20h44M0 120h28l16 16'/%3E%3Cg fill='%23fff' fill-opacity='.045'%3E%3Ccircle cx='164' cy='136' r='5'/%3E%3Ccircle cx='48' cy='140' r='5'/%3E%3Ccircle cx='176' cy='52' r='4'/%3E%3Ccircle cx='100' cy='180' r='4'/%3E%3C/g%3E%3C/svg%3E"); }   /* zeminde silik baskı devre izleri */
   html, body {
     margin: 0;
     padding: 0;
@@ -103,6 +104,7 @@
     /* taban rengi ayrı -> tema geçişinde yumuşak çapraz geçiş; köşe tonları anlık */
     background-color: var(--e-bg);
     background-image:
+      var(--e-pcb),
       radial-gradient(1200px 800px at 20% -10%, var(--e-tint-a) 0%, rgba(20,32,60,0) 60%),
       radial-gradient(1000px 700px at 110% 120%, var(--e-tint-b) 0%, rgba(26,19,48,0) 55%);
   }
@@ -172,7 +174,8 @@
     gap: 3px;
     border: 1px solid var(--e-border);
     border-radius: 16px;
-    background: var(--e-panel);
+    background: linear-gradient(180deg, var(--e-panel-hi), var(--e-panel-2));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 6px 14px -6px rgba(0,0,0,.45);
     color: var(--e-ink);
     font: inherit;
     font-size: 12px;
@@ -213,6 +216,7 @@
     box-shadow: 0 0 0 2px var(--e-bg);
     pointer-events: none;
   }
+  .booster.free .badge { display: none; }
   .booster .badge svg {
     width: 16px;
     height: 16px;
@@ -529,6 +533,7 @@
     color: var(--e-ink);
     background-color: var(--e-bg);
     background-image:
+      var(--e-pcb),
       radial-gradient(1200px 800px at 20% -10%, var(--e-tint-a) 0%, rgba(20,32,60,0) 60%),
       radial-gradient(1000px 700px at 110% 120%, var(--e-tint-b) 0%, rgba(26,19,48,0) 55%);
   }
@@ -576,6 +581,7 @@
   .ibtn:active { transform: scale(0.92); background: var(--e-panel-hi); border-color: var(--e-border-hi); }
   .ibtn[aria-pressed="false"] { opacity: .55; }
   .pill {
+    white-space: nowrap; flex: 0 0 auto;
     display: inline-flex; align-items: center; gap: 6px;
     height: 36px; padding: 0 12px;
     border: 1px solid var(--e-border); border-radius: 999px;
@@ -669,21 +675,23 @@
     .tile .i { width: 24px; height: 24px; }
   }
   .home-logo { text-align: center; }
-  .home-logo .hl { width: min(58vw, 224px); height: auto; overflow: visible; }
+  .home-logo .hl { width: min(76vw, 310px); height: auto; overflow: visible; }
   .home-logo h1 { margin: 12px 0 4px; font-size: clamp(20px, 6.4vw, 28px); font-weight: 800; letter-spacing: 4px; color: var(--e-ink-hi); }
   .home-logo p { margin: 0; font-size: 13px; color: var(--e-muted); }
-  .hl-base  { stroke: var(--e-border-hi); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
-  .hl-glow  { stroke: var(--e-wire-glow); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; opacity: .25; }
-  .hl-wire  { stroke: var(--e-wire); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
-  .hl-flow  { stroke: var(--e-ink-hi); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 6 94; stroke-dashoffset: 100; animation: introFlow 1.8s linear infinite; }
+  .hl-case  { stroke: rgba(0,0,0,.38); stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+  .hl-base  { stroke: var(--e-border-hi); stroke-width: 9.5; stroke-linecap: round; stroke-linejoin: round; }
+  .hl-glow  { stroke: var(--e-wire-glow); stroke-width: 19; stroke-linecap: round; stroke-linejoin: round; opacity: .24; }
+  .hl-wire  { stroke: var(--e-wire); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .hl-core  { stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .65; }
+  .hl-plug, .hl-screw { fill: #cfd6e6; stroke: rgba(0,0,0,.35); stroke-width: 1; }
+  .hl-flow  { stroke: var(--e-ink-hi); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 6 94; stroke-dashoffset: 100; animation: introFlow 1.8s linear infinite; }
   .hl-src   { fill: url(#hlSrc); stroke: var(--e-src-b); stroke-width: 2; }
   .hl-bolt  { fill: var(--e-on-accent); }
-  .hl-halo  { fill: var(--e-bulb-b); opacity: .3; animation: hlPulse 2.4s ease-in-out infinite; }
+  .hl-halo  { opacity: .5; animation: hlPulse 2.4s ease-in-out infinite; }
   .hl-bulb  { fill: url(#hlBulb); }
   .hl-fila  { stroke: var(--e-on-accent); stroke-width: 2; stroke-linecap: round; opacity: .55; }
-  .hl-base2 { fill: var(--e-bulb-b); opacity: .7; }
   .hl-rays  { stroke: var(--e-wire); stroke-width: 2; stroke-linecap: round; }
-  @keyframes hlPulse { 0%, 100% { opacity: .22; } 50% { opacity: .42; } }
+  @keyframes hlPulse { 0%, 100% { opacity: .45; } 50% { opacity: .8; } }
 
   .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .tile {
@@ -692,13 +700,14 @@
     min-height: 92px; padding: 12px 4px 10px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
     border: 1px solid var(--e-border); border-radius: 16px;
-    background: var(--e-panel); color: var(--e-ink);
+    background: linear-gradient(180deg, var(--e-panel-hi), var(--e-panel-2)); color: var(--e-ink);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 6px 14px -6px rgba(0,0,0,.45);
     font: inherit; font-size: 13px; font-weight: 800;
     cursor: pointer; touch-action: manipulation;
     transition: transform .08s ease, background .15s ease, border-color .15s ease;
   }
   .tile:active { transform: scale(0.96); background: var(--e-panel-hi); border-color: var(--e-border-hi); }
-  .tile .i { width: 28px; height: 28px; color: var(--e-accent-a); }
+  .tile .i { width: 30px; height: 30px; color: var(--e-accent-a); filter: drop-shadow(0 0 7px var(--e-accent-a)); }
   .tile small { font-size: 11px; font-weight: 600; color: var(--e-muted); font-variant-numeric: tabular-nums; }
   .tile.on { border-color: var(--e-accent-a); }
   .tile.locked { opacity: .55; }                    /* Sonsuz: "Seviyeler" bitene kadar */
@@ -736,10 +745,10 @@
     aspect-ratio: 1; min-height: 52px; padding: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     border: 1px solid var(--e-border); border-radius: 14px;
-    background: var(--e-panel); color: var(--e-ink-hi);
+    background: linear-gradient(180deg, var(--e-panel-hi), var(--e-panel)); color: var(--e-ink-hi);
     font: inherit; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums;
     cursor: pointer; touch-action: manipulation;
-    box-shadow: inset 0 -3px 0 var(--lv-a, var(--e-accent-a));   /* her 5'li satır = bir tema bandı; alt şerit o bandın rengi */
+    box-shadow: inset 0 -3px 0 var(--lv-a, var(--e-accent-a)), inset 0 1px 0 rgba(255,255,255,.1);   /* her 5'li satır = bir tema bandı; alt şerit o bandın rengi */
     transition: transform .08s ease, background .15s ease, border-color .15s ease;
   }
   .lv b { font-weight: 800; line-height: 1; }
@@ -1003,6 +1012,13 @@
     letter-spacing: 5px;
     color: #eaf1ff;
     text-align: center;
+    white-space: nowrap;
+  }
+  @media (max-width: 359px) {
+    #intro .title { font-size: 18px; letter-spacing: 2px; }
+    .home-logo h1 { letter-spacing: 2px; }
+    .pack-grid { gap: 6px; }
+    .pack-grid .lv { min-height: 0; }
   }
   /* harfler sırayla yükselir (span'lere bölme: sayfa sonundaki açılış script'i) */
   #intro .title span {
@@ -1128,7 +1144,7 @@
       <span class="moves" id="movesLabel">0 hamle</span>
     </div>
     <div class="right">
-      <button class="btn" id="soundBtn" title="Ses aç/kapat"     aria-label="Ses" data-i18n-attr="title:hud.soundToggleTitle;aria-label:hud.soundAria">&#x1F50A;</button>
+      <button class="btn" id="soundBtn" title="Ses aç/kapat"     aria-label="Ses" data-i18n-attr="title:hud.soundToggleTitle;aria-label:hud.soundAria"><svg class="i" aria-hidden="true"><use href="#i-sound"/></svg></button>
       <button class="btn" id="menuBtn"  title="Duraklat"         aria-label="Duraklat" data-i18n-attr="title:hud.pauseTitle;aria-label:hud.pauseAria">&#x2630;</button>
     </div>
   </div>
@@ -1187,23 +1203,27 @@
           <svg class="hl" viewBox="0 0 240 120" aria-hidden="true">
             <defs>
               <radialGradient id="hlSrc" cx="35%" cy="30%" r="75%"><stop offset="0" style="stop-color:var(--e-src-a)"/><stop offset="1" style="stop-color:var(--e-src-b)"/></radialGradient>
-              <radialGradient id="hlBulb" cx="50%" cy="45%" r="60%"><stop offset="0" style="stop-color:var(--e-bulb-a)"/><stop offset="1" style="stop-color:var(--e-bulb-b)"/></radialGradient>
+              <radialGradient id="hlBulb" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#fff"/><stop offset=".45" style="stop-color:var(--e-bulb-a)"/><stop offset="1" style="stop-color:var(--e-bulb-b)"/></radialGradient>
+              <radialGradient id="hlHalo"><stop offset="0" style="stop-color:var(--e-bulb-b)"/><stop offset="1" style="stop-color:var(--e-bulb-b);stop-opacity:0"/></radialGradient>
             </defs>
-            <path class="hl-base" d="M41 60 H96 V30 H150 V60 H196" fill="none"/>
-            <path class="hl-glow" d="M41 60 H96 V30 H150 V60 H196" fill="none"/>
-            <path class="hl-wire" d="M41 60 H96 V30 H150 V60 H196" fill="none"/>
-            <path class="hl-flow" d="M41 60 H96 V30 H150 V60 H196" fill="none" pathLength="100"/>
-            <rect class="hl-src" x="11" y="45" width="30" height="30" rx="9"/>
-            <path class="hl-bolt" d="M27.5 49 L20 61.5 L25.5 61.5 L23 72 L33 58 L27 58 Z"/>
-            <circle class="hl-halo" cx="204" cy="60" r="20"/>
-            <circle class="hl-bulb" cx="204" cy="60" r="13"/>
-            <path class="hl-fila" d="M198 63 Q204 52 210 63" fill="none"/>
-            <rect class="hl-base2" x="200" y="74" width="8" height="5" rx="1.5"/>
+            <path class="hl-case" d="M46 74 H92 V36 H140 V62 H190" fill="none"/>
+            <path class="hl-base" d="M46 74 H92 V36 H140 V62 H190" fill="none"/>
+            <path class="hl-glow" d="M46 74 H92 V36 H140 V62 H190" fill="none"/>
+            <path class="hl-wire" d="M46 74 H92 V36 H140 V62 H190" fill="none"/>
+            <path class="hl-core" d="M46 74 H92 V36 H140 V62 H190" fill="none"/>
+            <path class="hl-flow" d="M46 74 H92 V36 H140 V62 H190" fill="none" pathLength="100"/>
+            <g class="hl-plug"><rect x="49" y="66" width="6" height="16" rx="2"/><rect x="166" y="54" width="6" height="16" rx="2"/></g>
+            <rect class="hl-src" x="4" y="52" width="44" height="44" rx="13"/>
+            <path d="M12 58 q14 -4 28 0 q-3 9 -14 9 t-14 -9z" fill="#fff" opacity=".3"/>
+            <path class="hl-bolt" d="M29 57 L16.5 76 L25.5 76 L21.5 91 L36 71.5 L27.5 71.5 Z"/>
+            <circle class="hl-halo" cx="204" cy="50" r="38" fill="url(#hlHalo)"/>
+            <path class="hl-bulb" d="M204 26 a24 24 0 0 0 -14 43.5 q4 3 4 8 h20 q0 -5 4 -8 a24 24 0 0 0 -14 -43.5z"/>
+            <path class="hl-fila" d="M199 76 L197 58 L201 51 L204 58 L207 51 L211 58 L209 76" fill="none"/>
+            <ellipse cx="195" cy="40" rx="5" ry="8.5" transform="rotate(32 195 40)" fill="#fff" opacity=".75"/>
+            <g class="hl-screw"><rect x="193" y="78" width="22" height="5.5" rx="2.5"/><rect x="194.5" y="84.5" width="19" height="5.5" rx="2.5"/><rect x="198" y="91" width="12" height="5" rx="2.5"/></g>
             <g class="hl-rays">
-              <line x1="204" y1="34" x2="204" y2="40"/><line x1="204" y1="80" x2="204" y2="86"/>
-              <line x1="178" y1="60" x2="184" y2="60"/><line x1="224" y1="60" x2="230" y2="60"/>
-              <line x1="186" y1="42" x2="190" y2="46"/><line x1="222" y1="42" x2="218" y2="46"/>
-              <line x1="190" y1="78" x2="186" y2="74"/><line x1="218" y1="78" x2="222" y2="74"/>
+              <line x1="204" y1="8" x2="204" y2="16"/><line x1="172" y1="21" x2="178" y2="27"/><line x1="236" y1="21" x2="230" y2="27"/>
+              <line x1="162" y1="46" x2="170" y2="47"/><line x1="246" y1="46" x2="238" y2="47"/>
             </g>
           </svg>
           <h1>ENERJİ BAĞLANTISI</h1>
@@ -2654,7 +2674,7 @@
     removed: Store.get("ads.removed", false),   // ileride "Reklamsız" satın alımı için kanca
     ready: false,
     _ids: null,
-    _int: { loaded: false, loading: false, lastAt: 0 },
+    _int: { loaded: false, loading: false, lastAt: 0, showAt: 0 },   // showAt: ekrandaysa açılış anı
     _rew: { loaded: false, loading: false, cb: null, earned: false, wd: 0, showing: false, showAt: 0 },   // wd: "Dismissed" hiç gelmezse devreye giren yedek zamanlayıcı; showing: reklam ekranda
     _completed: 0,
     _err: "",                                   // son AdMob hatası (TEST_MODE'da toast'ta gösterilir)
@@ -2704,8 +2724,8 @@
       };
       on("interstitialAdLoaded",       function () { self._int.loaded = true;  self._int.loading = false; });
       on("interstitialAdFailedToLoad", function (i) { self._int.loaded = false; self._int.loading = false; if (i && i.message) self._err = "geçiş reklamı: " + i.message; });
-      on("interstitialAdDismissed",    function () { self._int.loaded = false; self._int.lastAt = Date.now(); self._prepInt(); Sound.startMusic(); });
-      on("interstitialAdFailedToShow", function () { self._int.loaded = false; self._prepInt(); Sound.startMusic(); });
+      on("interstitialAdDismissed",    function () { self._int.showAt = 0; self._int.loaded = false; self._int.lastAt = Date.now(); self._prepInt(); Sound.startMusic(); });
+      on("interstitialAdFailedToShow", function () { self._int.showAt = 0; self._int.loaded = false; self._prepInt(); Sound.startMusic(); });
 
       on("onRewardedInterstitialAdLoaded",       function () { self._rew.loaded = true;  self._rew.loading = false; self._err = ""; });
       on("onRewardedInterstitialAdFailedToLoad", function (i) { self._rew.loaded = false; self._rew.loading = false; if (i && i.message) self._err = "ödüllü reklam: " + i.message; });
@@ -2783,16 +2803,16 @@
       if (!AdMob || !this._int.loaded) { this._prepInt(); return; }
       if (Date.now() - this._int.lastAt < ADS_CFG.INTERSTITIAL_COOLDOWN_MS) return;
       this._int.loaded = false;
-      this._int.lastAt = Date.now();
+      this._int.lastAt = this._int.showAt = Date.now();
       var self = this;
       Sound.stopMusic(true);   // reklam sesiyle çakışmasın (bitişte olaylar sürdürür)
-      AdMob.showInterstitial().catch(function () { self._prepInt(); Sound.startMusic(); });
+      AdMob.showInterstitial().catch(function () { self._int.showAt = 0; self._prepInt(); Sound.startMusic(); });
     },
 
     // Reklam ekranda mı? Oyun süresi bu sürede akmaz (frame). Yedek: olaylar hiç gelmezse
     // süre sonsuza dek donmasın diye 3 dk sonra "değil" sayılır.
     isShowing: function () {
-      return this._rew.showing && (Date.now() - this._rew.showAt) < 180000;
+      return (this._rew.showing && Date.now() - this._rew.showAt < 180000) || Date.now() - this._int.showAt < 180000;
     },
 
     // Ödüllü reklam. ask = { title, text, yes } verilirse gösterimden önce tema uyumlu onay sorulur
@@ -2960,7 +2980,7 @@
     return Store.get(pkey(m, "lastLevel"), 0);
   }
   function savedLi() { return lastLevelFor(cfg.mode); }
-  function dkey(sfx) { return "daily." + todayKey() + "." + sfx; }
+  function dkey(sfx, day) { return "daily." + (day || todayKey()) + "." + sfx; }   // day: oynanan setin günü (gece yarısı geçilmiş olabilir)
 
   /* ----------------------------------------------------------------------
      1) YÖN SABİTLERİ
@@ -3609,6 +3629,8 @@
     // kılıyordu; bg->ink karışımı her temada eşit, okunur bir kontrast verir.
     T.wireBase   = mix(bg, ink, 0.30);
     T.wireBaseHi = mix(bg, ink, 0.50);
+    T.wireEdge   = mix(bg, "#000000", 0.55);
+    T.metal      = mix(mix(bg, "#c9d1e0", 0.62), ink, 0.2);
     T.wire       = th.wire;
     T.wireGlow   = th.wireGlow;
     T.wireCore   = th.wireCore;
@@ -3765,7 +3787,8 @@
     // her denemede aynı (sabit 200 seviye). SONSUZ mod: RNG = Math.random.
     var prevRNG = RNG;
     if (cfg.mode === "daily") {
-      RNG = mulberry32(hashStr(todayKey()) ^ Math.imul(n, 2654435761));
+      game.day = todayKey();
+      RNG = mulberry32(hashStr(game.day) ^ Math.imul(n, 2654435761));
     } else if (cfg.mode === "campaign") {
       RNG = mulberry32(hashStr("seviye." + cfg.diff) ^ Math.imul(n, 2654435761));
     }
@@ -4133,64 +4156,120 @@
     return base;
   }
 
-  // Tek bir kol (merkezden kenara kablo)
-  function drawArm(d, half, lw, glow, now, pal) {
-    var ex = [0, half, 0, -half][d];
-    var ey = [-half, 0, half, 0][d];
+  // Önceden çizilmiş görseller (kare taban, parıltı); tema / hücre boyu değişince anahtar değişir ve yenilenir
+  var _spr = {}, _sprKey = "";
+  function sprite(name, size, draw) {
+    var key = _themeName + "|" + cell + "|" + canvas.width;
+    if (key !== _sprKey) { _spr = {}; _sprKey = key; }
+    if (_spr[name]) return _spr[name];
+    var k = canvas.width / (game.cols * cell) || 1, c = document.createElement("canvas"), main = ctx;
+    c.width = c.height = Math.max(1, Math.ceil(size * k));
+    ctx = c.getContext("2d");
+    ctx.scale(c.width / size, c.width / size); ctx.translate(size / 2, size / 2);
+    draw(ctx);
+    ctx = main;
+    return (_spr[name] = c);
+  }
+  function tileSprite(lock) {
+    return sprite(lock ? "tileLk" : "tile", cell, function (g) {
+      var a = cell / 2 - cell * 0.04, w = a * 2, rad = cell * 0.17, base = lock ? T.cellBgLk : T.cellBg;
+      rr(-a, -a + cell * 0.025, w, w, rad); g.fillStyle = "rgba(0,0,0,.32)"; g.fill();                 // alt gölge
+      var f = g.createLinearGradient(0, -a, 0, a);
+      f.addColorStop(0, mix(base, T.ink, lock ? 0.15 : 0.1)); f.addColorStop(1, mix(base, "#000000", 0.16));
+      rr(-a, -a, w, w - cell * 0.02, rad); g.fillStyle = f; g.fill();
+      g.lineWidth = 1; g.strokeStyle = lock ? T.cellLnLk : T.cellLn; g.stroke();
+      // içe çukur yuva: kablo yüzeye değil yuvaya oturuyor görünür
+      var b = a - cell * 0.075;
+      rr(-b, -b, b * 2, b * 2 - cell * 0.02, rad * 0.72);
+      g.fillStyle = "rgba(0,0,0," + (lock ? 0.1 : 0.17) + ")"; g.fill();
+      g.beginPath(); g.moveTo(-a + rad, -a + 1); g.lineTo(a - rad, -a + 1);                              // üst kenar ışığı
+      g.strokeStyle = "rgba(255,255,255,.2)"; g.lineWidth = Math.max(1, cell * 0.018); g.lineCap = "round"; g.stroke();
+    });
+  }
+  // Yumuşak ışık lekesi (toplamalı çizilir)
+  function glowSprite(col) {
+    return sprite("glow" + col, 64, function (g) {
+      var q = g.createRadialGradient(0, 0, 0, 0, 0, 32), c = _rgb(col);
+      q.addColorStop(0, "rgba(" + c + ",.95)"); q.addColorStop(0.3, "rgba(" + c + ",.42)"); q.addColorStop(1, "rgba(" + c + ",0)");
+      g.fillStyle = q; g.fillRect(-32, -32, 64, 64);
+    });
+  }
+  function drawGlow(col, x, y, rad, alpha) {
+    var ga = ctx.globalAlpha;
+    ctx.globalAlpha = ga * alpha; ctx.globalCompositeOperation = "lighter";
+    ctx.drawImage(glowSprite(col), x - rad, y - rad, rad * 2, rad * 2);
+    ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = ga;
+  }
 
-    // sönük taban katman (her zaman)
-    ctx.lineCap = "round";
-    ctx.lineWidth = lw;
-    ctx.strokeStyle = T.wireBase;
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(ex, ey); ctx.stroke();
+  // Verilen yönlerdeki kollar tek yolda: üst üste binen saydam katman ek yerlerinde koyulaşmaz
+  function armPath(dirs, half) {
+    ctx.beginPath();
+    for (var i = 0; i < dirs.length; i++) {
+      var a = dirs[i], b = dirs[i + 1 < dirs.length ? i + 1 : 0];
+      ctx.moveTo([0, half, 0, -half][a], [-half, 0, half, 0][a]);
+      ctx.lineTo(0, 0);
+      if (dirs.length > 1) ctx.lineTo([0, half, 0, -half][b], [-half, 0, half, 0][b]);
+    }
+  }
+  function strokeW(w, col) { ctx.lineWidth = w; ctx.strokeStyle = col; ctx.stroke(); }
 
-    ctx.lineWidth = lw * 0.4;
-    ctx.strokeStyle = T.wireBaseHi;
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(ex, ey); ctx.stroke();
-
-    // enerjili katman (glow oranında karışır)
+  // Kablo: koyu kılıf + gövde + parlak sırt; enerjiliyken toplamalı ışıma ve akan darbeler; uçlarda metal soket.
+  // shadowBlur kullanılmaz (kol başına her karede en pahalı canvas işlemiydi).
+  function drawCable(dirs, half, lw, glow, now, pal) {
+    var ga = ctx.globalAlpha, i;
+    ctx.lineCap = "butt"; ctx.lineJoin = "round";
+    armPath(dirs, half);
+    strokeW(lw * 1.42, T.wireEdge);
+    strokeW(lw, T.wireBase);
+    strokeW(lw * 0.34, T.wireBaseHi);
     if (glow > 0.02) {
-      var ga = ctx.globalAlpha;   // açılış dalgasının saydamlığını koru
       ctx.globalAlpha = ga * glow;
-
-      ctx.shadowColor = pal.wireGlow;
-      // gölge bulanıklığı en pahalı canvas işlemi -> büyük ızgarada üst sınır koy
-      ctx.shadowBlur = Math.min(cell * 0.32, 13);
-      ctx.lineWidth = lw;
-      ctx.strokeStyle = pal.wire;
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(ex, ey); ctx.stroke();
-      ctx.shadowBlur = 0;
-
-      ctx.lineWidth = lw * 0.44;
-      ctx.strokeStyle = pal.wireCore;
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(ex, ey); ctx.stroke();
-
-      // akan enerji noktaları (kesikli çizgi kaydırma) -> minik hücrelerde / hareket azaltta atla
-      if (cell >= 26 && !reduceMotion) {
-        ctx.lineWidth = lw * 0.28;
-        ctx.strokeStyle = pal.flow;
-        ctx.setLineDash([cell * 0.03, cell * 0.14]);
-        ctx.lineDashOffset = -(now * 0.05) % 1000;
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.globalCompositeOperation = "lighter";
+      ctx.globalAlpha = ga * glow * 0.13; strokeW(lw * 3.1, pal.wireGlow);
+      ctx.globalAlpha = ga * glow * 0.2;  strokeW(lw * 2.1, pal.wireGlow);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = ga * glow;
+      strokeW(lw * 1.06, pal.wireGlow);
+      strokeW(lw * 0.82, pal.wire);
+      strokeW(lw * 0.36, pal.wireCore);
+      if (cell >= 26 && !reduceMotion) {   // akan enerji: kablo boyunca süzülen ışık damlaları
+        ctx.lineCap = "round";
+        ctx.setLineDash([0.01, half * 0.5]);
+        ctx.lineDashOffset = -(now * 0.045) % (half * 0.5 + 0.01);
+        strokeW(lw * 0.5, pal.flow);
         ctx.setLineDash([]);
       }
-
       ctx.globalAlpha = ga;
+    }
+    for (i = 0; i < dirs.length; i++) {   // metal soketler
+      ctx.save();
+      ctx.rotate(dirs[i] * Math.PI / 2);
+      var w = lw * 1.62, h = Math.max(3, cell * 0.085), y = -half + cell * 0.045;
+      rr(-w / 2, y, w, h, h * 0.35);
+      ctx.fillStyle = T.metal; ctx.fill();
+      ctx.lineWidth = Math.max(0.8, cell * 0.012); ctx.strokeStyle = T.wireEdge; ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,.5)"; ctx.fillRect(-w * 0.22, y + h * 0.18, w * 0.2, h * 0.64);
+      if (glow > 0.02) { ctx.globalAlpha = ga * glow * 0.45; ctx.fillStyle = pal.wire; rr(-w / 2, y, w, h, h * 0.35); ctx.fill(); ctx.globalAlpha = ga; }
+      ctx.restore();
     }
   }
 
   // Kaynak düğümü (⚡ enerji ünitesi)
   function drawSource(pal) {
-    var s = cell * 0.30, mc = game.colors > 1;
-    var g = ctx.createRadialGradient(0, 0, 2, 0, 0, s);
-    g.addColorStop(0, mc ? pal.wireCore : T.srcA);
-    g.addColorStop(1, mc ? pal.wire : T.srcB);
+    var s = cell * 0.30, mc = game.colors > 1, ca = mc ? pal.wireCore : T.srcA, cb = mc ? pal.wire : T.srcB;
+    drawGlow(cb, 0, 0, cell * 0.62, 0.6);
+    rr(-s, -s + cell * 0.03, s * 2, s * 2, s * 0.42); ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.fill();
+    var g = ctx.createLinearGradient(0, -s, 0, s);
+    g.addColorStop(0, ca); g.addColorStop(0.55, cb); g.addColorStop(1, mix(cb, "#000000", 0.28));
     ctx.fillStyle = g;
     ctx.strokeStyle = mc ? pal.wireGlow : T.srcStroke;
-    ctx.lineWidth = cell * 0.05;
+    ctx.lineWidth = cell * 0.035;
     rr(-s, -s, s * 2, s * 2, s * 0.42);
     ctx.fill();
     ctx.stroke();
+    // cam parlaması
+    ctx.fillStyle = "rgba(255,255,255,.38)";
+    rr(-s * 0.78, -s * 0.84, s * 1.56, s * 0.62, s * 0.3); ctx.fill();
 
     // şimşek simgesi
     ctx.fillStyle = T.srcInk;
@@ -4207,54 +4286,60 @@
 
   // Ampul düğümü (💡 hedef)
   function drawBulb(glow, now, pal) {
-    var R = cell * 0.20, mc = game.colors > 1;
-    if (glow > 0.35) {
-      var pulse = reduceMotion ? 1 : 1 + 0.06 * Math.sin(now / 170);
-      ctx.save();
-      ctx.scale(pulse, pulse);
-      ctx.shadowColor = mc ? pal.wireGlow : T.bulbGlow;
-      ctx.shadowBlur = Math.min(cell * 0.55 * glow, 22);
-      var g = ctx.createRadialGradient(0, 0, 1, 0, 0, R);
-      g.addColorStop(0, mc ? pal.wireCore : T.bulbA);
-      g.addColorStop(1, mc ? pal.wire : T.bulbB);
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill();
-      ctx.shadowBlur = 0;
-
-      // ışınlar
+    var R = cell * 0.23, mc = game.colors > 1, on = glow > 0.35;
+    var ga = ctx.globalAlpha, by = R * 1.02, i, a;
+    ctx.save();
+    ctx.translate(0, -R * 0.22);
+    if (on) {
+      var pulse = reduceMotion ? 1 : 1 + 0.07 * Math.sin(now / 170);
+      drawGlow(mc ? pal.wireGlow : T.bulbGlow, 0, 0, cell * 0.78 * pulse, glow * 0.85);
       ctx.strokeStyle = mc ? pal.wire : "rgba(" + T.bulbRayRGB + "," + glow.toFixed(2) + ")";
-      ctx.lineWidth = cell * 0.03;
+      ctx.lineWidth = cell * 0.032;
       ctx.lineCap = "round";
-      for (var i = 0; i < 8; i++) {
-        var a = i * Math.PI / 4;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(a) * R * 1.25, Math.sin(a) * R * 1.25);
-        ctx.lineTo(Math.cos(a) * R * 1.65, Math.sin(a) * R * 1.65);
-        ctx.stroke();
+      ctx.beginPath();
+      for (i = 0; i < 7; i++) {   // ışınlar (duyun olduğu alt yön boş)
+        a = -Math.PI / 2 + (i - 3) * 0.62;
+        ctx.moveTo(Math.cos(a) * R * 1.28 * pulse, Math.sin(a) * R * 1.28 * pulse);
+        ctx.lineTo(Math.cos(a) * R * 1.62 * pulse, Math.sin(a) * R * 1.62 * pulse);
       }
-      ctx.restore();
-    } else {
-      ctx.fillStyle = T.bulbOff;
-      ctx.strokeStyle = mc ? pal.wire : T.bulbOffLn;       // sönükken de hangi enerjiyi beklediği görünsün
-      ctx.lineWidth = cell * (mc ? 0.06 : 0.035);
-      ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.stroke();
     }
-    // flaman
-    ctx.strokeStyle = glow > 0.35 ? T.filaLit : T.filaOff;
-    ctx.lineWidth = cell * 0.03;
+    // duy: vidalı metal taban
+    ctx.fillStyle = T.metal; ctx.strokeStyle = T.wireEdge; ctx.lineWidth = Math.max(0.8, cell * 0.012);
+    for (i = 0; i < 3; i++) { var bw = R * (i === 2 ? 0.62 : 0.98); rr(-bw / 2, by + i * R * 0.24, bw, R * 0.24, R * 0.1); ctx.fill(); ctx.stroke(); }
+    // cam gövde: küre + boyuna daralan etek
     ctx.beginPath();
-    ctx.moveTo(-R * 0.4, R * 0.15);
-    ctx.quadraticCurveTo(0, -R * 0.5, R * 0.4, R * 0.15);
+    ctx.arc(0, 0, R, Math.PI * 0.72, Math.PI * 2.28);
+    ctx.quadraticCurveTo(R * 0.46, R * 0.98, R * 0.44, R * 1.1);
+    ctx.lineTo(-R * 0.44, R * 1.1);
+    ctx.quadraticCurveTo(-R * 0.46, R * 0.98, Math.cos(Math.PI * 0.72) * R, Math.sin(Math.PI * 0.72) * R);
+    ctx.closePath();
+    var g = ctx.createRadialGradient(0, -R * 0.1, 0, 0, 0, R * 1.15);
+    if (on) { g.addColorStop(0, "#ffffff"); g.addColorStop(0.45, mc ? pal.wireCore : T.bulbA); g.addColorStop(1, mc ? pal.wire : T.bulbB); }
+    else { g.addColorStop(0, T.bulbOff); g.addColorStop(1, mix(T.bulbOff, T.ink, 0.22)); }
+    ctx.fillStyle = g; ctx.fill();
+    // çok enerjilide halka, sönükken de hangi enerjiyi beklediğini gösterir
+    ctx.strokeStyle = mc ? pal.wire : on ? T.bulbB : T.bulbOffLn;
+    ctx.lineWidth = cell * (mc && !on ? 0.05 : 0.026);
     ctx.stroke();
-    // duy
-    ctx.fillStyle = glow > 0.35 ? T.baseLit : T.baseOff;
-    rr(-R * 0.5, R * 0.75, R, R * 0.5, 2);
-    ctx.fill();
+    // flaman
+    ctx.strokeStyle = on ? T.filaLit : T.filaOff;
+    ctx.lineWidth = cell * 0.024; ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(-R * 0.22, R * 1.05); ctx.lineTo(-R * 0.36, R * 0.2); ctx.lineTo(-R * 0.14, -R * 0.12);
+    ctx.lineTo(0, R * 0.16); ctx.lineTo(R * 0.14, -R * 0.12); ctx.lineTo(R * 0.36, R * 0.2); ctx.lineTo(R * 0.22, R * 1.05);
+    ctx.stroke();
+    // cam yansıması
+    ctx.globalAlpha = ga * (on ? 0.8 : 0.3);
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.ellipse(-R * 0.42, -R * 0.44, R * 0.16, R * 0.3, 0.7, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();   // globalAlpha dahil
   }
 
   // Pervaneli ampul: her enerjinin haznesi halkada bir yay, tüm hazneler dolunca pervane yanıp döner.
   function drawFan(c, now) {
     var R = cell * 0.38, on = c.glow > 0.35, i, p;
+    if (on) drawGlow(T.bulbGlow, 0, 0, cell * 0.85, 0.8);
     ctx.fillStyle = T.bulbOff;
     ctx.strokeStyle = T.bulbOffLn;
     ctx.lineWidth = cell * 0.03;
@@ -4281,7 +4366,6 @@
 
     ctx.save();
     if (on && !reduceMotion) ctx.rotate((now - c.litSince) * 0.012);
-    if (on) { ctx.shadowColor = T.bulbGlow; ctx.shadowBlur = Math.min(cell * 0.5, 20); }
     ctx.fillStyle = on ? T.bulbA : T.filaOff;
     for (i = 0; i < 3; i++) {
       ctx.rotate(Math.PI * 2 / 3);
@@ -4291,7 +4375,6 @@
       ctx.quadraticCurveTo(-cell * 0.07, -cell * 0.1, 0, 0);
       ctx.fill();
     }
-    ctx.shadowBlur = 0;
     ctx.restore();
 
     ctx.fillStyle = on ? T.bulbB : T.baseOff;
@@ -4332,6 +4415,32 @@
     ctx.globalAlpha = 1;
   }
 
+  // Kazanma: yanan her ampulden genişleyen halka + saçılan kıvılcımlar (~0.9 sn)
+  function drawWinSparks(now) {
+    var k = (now - game.phaseAt) / 900;
+    if (reduceMotion || k >= 1) return;
+    var e = easeOutCubic(k);
+    ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
+    game.cells.forEach(function (row) {
+      row.forEach(function (c) {
+        if (c.role !== "bulb" && c.role !== "fan") return;
+        var x = c.ci * cell + cell / 2, y = c.ri * cell + cell / 2, pal = energyPal(c.color);
+        ctx.globalAlpha = (1 - k) * 0.8;
+        ctx.strokeStyle = pal.wire; ctx.lineWidth = Math.max(1, cell * 0.07 * (1 - k));
+        ctx.beginPath(); ctx.arc(x, y, cell * (0.3 + e * 1.1), 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = pal.wireCore; ctx.lineWidth = Math.max(1.2, cell * 0.04);
+        ctx.beginPath();
+        for (var i = 0; i < 16; i++) {
+          var a = i * 2.399 + c.ri, d = cell * (0.3 + e * (0.8 + (i % 5) * 0.28)), l = cell * 0.16 * (1 - k);
+          ctx.moveTo(x + Math.cos(a) * d, y + Math.sin(a) * d + k * k * cell * 0.4);
+          ctx.lineTo(x + Math.cos(a) * (d + l), y + Math.sin(a) * (d + l) + k * k * cell * 0.4);
+        }
+        ctx.stroke();
+      });
+    });
+    ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+  }
+
   // Kilit rozeti (döndürülemeyen parça)
   function drawLockBadge(shaking) {
     var bx = -cell / 2 + cell * 0.17;
@@ -4349,13 +4458,12 @@
     ctx.stroke();
   }
 
-  // Tek bir hücreyi çiz
-  function drawCell(c, now) {
+  // Tek bir hücreyi çiz. top=false: kare taban, top=true: kablo ve düğümler (ışıma komşu karenin altında kalmasın)
+  function drawCell(c, now, top) {
     var cx = c.ci * cell + cell / 2;
     var cy = c.ri * cell + cell / 2;
     var half = cell / 2;                 // kollar tam kenara ulaşır -> komşularla birleşir
     var lw = Math.max(3, cell * 0.15);   // kablo kalınlığı
-    var inset = cell * 0.055;
 
     ctx.save();
     ctx.translate(cx, cy);
@@ -4374,13 +4482,11 @@
       ctx.translate(Math.sin(sdt / 240 * Math.PI * 5) * cell * 0.06 * k2, 0);
     }
 
-    // hücre zemini (dönmez)
-    rr(-half + inset, -half + inset, cell - inset * 2, cell - inset * 2, cell * 0.16);
-    ctx.fillStyle = c.lock ? T.cellBgLk : T.cellBg;
-    ctx.fill();
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = c.lock ? T.cellLnLk : T.cellLn;
-    ctx.stroke();
+    if (!top) {
+      ctx.drawImage(tileSprite(c.lock), -half, -half, cell, cell);   // kare taban (dönmez)
+      ctx.restore();
+      return;
+    }
 
     if (c.d.length > 0) {
       // kablo + düğüm (parçanın dönüşü kadar döndür)
@@ -4388,11 +4494,9 @@
       ctx.rotate(currentAngle(c, now));
 
       var g = c.glow, pal = energyPal(c.role ? c.color : c.litCol);
-      for (var i = 0; i < c.d.length; i++) {
-        var ad = c.d[i];
-        if (c.role === "fan") drawArm(ad, half, lw, c.fill[ad] ? 1 : 0, now, energyPal(c.sockets[ad]));
-        else drawArm(ad, half, lw, g, now, pal);
-      }
+      if (c.role === "fan") c.d.forEach(function (ad) { drawCable([ad], half, lw, c.fill[ad] ? 1 : 0, now, energyPal(c.sockets[ad])); });
+      else drawCable(c.d, half, lw, g, now, pal);
+      if (c.role === "src" || c.role === "bulb") ctx.rotate(-currentAngle(c, now));   // kaynak ve ampul hep dik durur
 
       if (c.role === "src") {
         drawSource(pal);
@@ -4401,25 +4505,17 @@
       } else if (c.role === "fan") {
         drawFan(c, now);
       } else {
-        // merkez düğüm
-        ctx.fillStyle = T.node;
-        ctx.beginPath(); ctx.arc(0, 0, lw * 0.62, 0, Math.PI * 2); ctx.fill();
+        // merkez düğüm: metal göbek, enerji gelince çekirdeği parlar
+        var nr = lw * (c.d.length === 2 ? 0.66 : 0.8), ga = ctx.globalAlpha;
+        ctx.fillStyle = T.wireEdge; ctx.beginPath(); ctx.arc(0, 0, nr * 1.16, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = T.metal; ctx.beginPath(); ctx.arc(0, 0, nr, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = T.node; ctx.beginPath(); ctx.arc(0, 0, nr * 0.62, 0, Math.PI * 2); ctx.fill();
         if (g > 0.02) {
-          var ga = ctx.globalAlpha;   // açılış dalgasının saydamlığını koru
+          drawGlow(pal.wireGlow, 0, 0, lw * 2.1, g * 0.55);
           ctx.globalAlpha = ga * g;
-          ctx.fillStyle = game.colors > 1 ? pal.wire : T.nodeLit;
-          ctx.beginPath(); ctx.arc(0, 0, lw * 0.62, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.wire; ctx.beginPath(); ctx.arc(0, 0, nr * 0.86, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.wireCore; ctx.beginPath(); ctx.arc(0, 0, nr * 0.52, 0, Math.PI * 2); ctx.fill();
           ctx.globalAlpha = ga;
-        }
-        // çıkmaz uç kapağı (tek bağlantılı, rol yok)
-        if (c.d.length === 1) {
-          var d = c.d[0];
-          var ex = [0, half, 0, -half][d];
-          var ey = [-half, 0, half, 0][d];
-          ctx.fillStyle = g > 0.5 ? pal.wireCore : T.baseOff;
-          ctx.beginPath();
-          ctx.arc(ex * 0.82, ey * 0.82, lw * 0.6, 0, Math.PI * 2);
-          ctx.fill();
         }
       }
       ctx.restore();
@@ -4524,6 +4620,9 @@
       Ads.levelAdvanced();
     }
 
+    // Tam ekran menü tahtayı örtüyorsa çizme (pil); duraklat katmanı yarı saydam, orada tahta görünür
+    if (menuOpen && screenNow !== "pause" && screenNow !== "game") return;   // "game": yalnız onay penceresi açık
+
     // --- çiz ---
     ctx.clearRect(0, 0, game.cols * cell + 2, game.rows * cell + 2);
 
@@ -4542,14 +4641,16 @@
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    for (var rr2 = 0; rr2 < game.rows; rr2++)
-      for (var cc2 = 0; cc2 < game.cols; cc2++)
-        drawCell(game.cells[rr2][cc2], now);
+    for (var ps = 0; ps < 2; ps++)
+      for (var rr2 = 0; rr2 < game.rows; rr2++)
+        for (var cc2 = 0; cc2 < game.cols; cc2++)
+          drawCell(game.cells[rr2][cc2], now, ps === 1);
 
     ctx.restore();
     ctx.globalAlpha = 1;
 
     if (game.phase === "boom") drawBoom(now);
+    if (game.phase === "win") drawWinSparks(now);
     if (game.phase === "done") drawDoneOverlay(now);
   }
 
@@ -4575,7 +4676,7 @@
     ctx.fillStyle = T.hint;
     ctx.font = "800 " + Math.round(M * 0.085) + "px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
     ctx.fillText(t("done.title"), W / 2, H / 2 - M * 0.03);
-    var st = Store.get(dkey("stars"), 0), mv = Store.get(dkey("moves"), 0);
+    var st = Store.get(dkey("stars", game.day), 0), mv = Store.get(dkey("moves", game.day), 0);
     // yıldız özeti (DAILY_COUNT * 3 üzerinden)
     ctx.fillStyle = T.ink;
     ctx.font = "700 " + Math.round(M * 0.055) + "px system-ui, -apple-system, sans-serif";
@@ -4769,6 +4870,7 @@
     var txt = t("hint.label", { n: n, total: HINT_FREE_DAILY });
     _hintTxt = txt;
     hintLbl.textContent = txt;
+    hintBtn.classList.toggle("free", n > 0);   // bedava hak varken reklam rozeti görünmez
     hintBtn.setAttribute("aria-label", n > 0 ? t("hint.ariaLeft", { n: n }) : t("hint.ariaGone"));
     setBtnOff(hintBtn, false);
   }
@@ -4827,10 +4929,11 @@
       Online.sync();   // yeni yıldız varsa dünya sıralamasına sessizce gönder (adı olmayanlarda no-op)
     } else {
       // GÜNLÜK: birikimli hamle + yıldız
-      Store.set(dkey("moves"), Store.get(dkey("moves"), 0) + game.moves);
-      Store.set(dkey("stars"), Store.get(dkey("stars"), 0) + game.stars);
-      if (game.dailyIdx + 1 >= DAILY_COUNT) { Store.set(dkey("done"), true); game.dailyDone = true; }
-      else { Store.set(dkey("idx"), game.dailyIdx + 1); }
+      var day = game.day;   // set gece yarısından önce başladıysa sonuç o güne yazılır, yeni güne değil
+      Store.set(dkey("moves", day), Store.get(dkey("moves", day), 0) + game.moves);
+      Store.set(dkey("stars", day), Store.get(dkey("stars", day), 0) + game.stars);
+      if (game.dailyIdx + 1 >= DAILY_COUNT) { Store.set(dkey("done", day), true); game.dailyDone = true; }
+      else { Store.set(dkey("idx", day), game.dailyIdx + 1); }
     }
   }
 
@@ -4964,7 +5067,7 @@
     var stars = game.stars, i, title, sub;
     if (isFinal) {
       title = t("win.dailyFinalTitle");
-      sub = t("win.dailyFinalSub", { stars: Store.get(dkey("stars"), 0), max: DAILY_COUNT * 3, moves: Store.get(dkey("moves"), 0) });
+      sub = t("win.dailyFinalSub", { stars: Store.get(dkey("stars", game.day), 0), max: DAILY_COUNT * 3, moves: Store.get(dkey("moves", game.day), 0) });
     } else if (daily) {
       title = stars === 3 ? t("win.perfectTitle") : t("win.dailyTitle");
       sub = t("win.dailySub", { n: game.dailyIdx + 1, total: DAILY_COUNT, stars: stars });
@@ -5020,6 +5123,13 @@
   function clearWinTimers() { while (_winTmrs.length) clearTimeout(_winTmrs.pop()); }
   function hideWinCard() { clearWinTimers(); winEl.classList.remove("show"); }
 
+  // Günlükte sıradaki bulmaca; oynarken gün döndüyse yeni günün seti baştan başlar
+  function nextDaily() {
+    if (game.day !== todayKey()) { startDaily(); return; }
+    game.dailyIdx++;
+    buildLevel();
+  }
+
   // [Sonraki]: kartı kapat, sıradaki seviyeye (ya da kutlama / ara övgü katmanına) geç
   function advanceAfterWin() {
     if (game.phase !== "card") return;
@@ -5029,8 +5139,7 @@
         Ads.interstitialNow();
         playMode(afterDailyMode());
       } else {
-        game.dailyIdx++;
-        buildLevel();
+        nextDaily();
         Ads.levelAdvanced();                  // günlükte de her 2 bulmacada bir geçiş reklamı
       }
       return;
@@ -5065,7 +5174,7 @@
     hideWinCard();
     if (cfg.mode === "daily") {
       if (game.dailyDone) { game.phase = "done"; game.phaseAt = performance.now(); Ads.interstitialNow(); }
-      else { game.dailyIdx++; buildLevel(); Ads.levelAdvanced(); }
+      else { nextDaily(); Ads.levelAdvanced(); }
       showScreen(to || "home");
     } else {
       var m = cfg.mode;
@@ -5261,7 +5370,7 @@
   }
 
   function refreshSoundBtn() {
-    soundBtn.textContent = (Sound.muted || Sound.vol <= 0) ? "🔇" : "🔊";  // 🔇 / 🔊
+    soundBtn.querySelector("use").setAttribute("href", Sound.muted || Sound.vol <= 0 ? "#i-sound-off" : "#i-sound");
   }
 
   /* --- Dünya sıralaması: puan = toplam yıldız (Seviyeler + Sonsuz). Supabase RPC; kurulum ve güvenlik

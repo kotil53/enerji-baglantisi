@@ -1,6 +1,7 @@
 Novedades:
-• Clasificación mundial: elige un apodo y mira tu puesto en el mundo según tus estrellas. Tu puesto aparece al terminar cada nivel.
-• Nuevos efectos de sonido y música más colorida.
-• Nueva introducción y animaciones más fluidas.
-• Ahora tienes 5 vidas, y se recarga una cada 15 minutos.
-• Los 10 primeros niveles y el puzle diario ya no tienen tiempo; los tiempos son más justos.
+• Gráficos rediseñados: cables brillantes, conectores metálicos, bombillas de cristal y casillas con profundidad.
+• Efecto de chispas al terminar un nivel y nueva pantalla de inicio.
+• El botón de pista ya no muestra el icono de anuncio si te quedan pistas gratis.
+• El tiempo se detiene mientras se muestra un anuncio.
+• El puzle diario continúa en el día correcto después de medianoche.
+• Ajustes para pantallas pequeñas y juego más fluido.
